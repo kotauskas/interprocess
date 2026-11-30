@@ -72,7 +72,10 @@ impl UdAddr {
     /// If one of the initialization methods has been called, this points to a nul-terminated C
     /// string.
     #[inline]
-    pub fn path_ptr_mut(&mut self) -> *mut u8 { self.path_ptr().cast_mut() }
+    pub fn path_ptr_mut(&mut self) -> *mut u8 {
+        // SAFETY: as above
+        unsafe { self.sun.as_mut_ptr().cast::<u8>().add(PATH_OFFSET) }
+    }
 
     /// Mutably borrows the `sun_path` field.
     ///
